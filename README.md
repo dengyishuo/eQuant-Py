@@ -16,8 +16,8 @@ eQuant-Py 是一套面向 A 股量化研究的 Python 工具集，覆盖从数�
 | [eClassic](eClassic-Py/) | `eclassic` | 因子层 | 经典因子（Fama-French：动量/价值/规模/波动率等） |
 | [eAlpha101](eAlpha101-Py/) | `ealpha101` | 因子层 | WorldQuant Alpha 101 因子（101 个价量因子） |
 | [eGTAlpha](eGTAlpha-Py/) | `egtalpha` | 因子层 | 国泰君安 Alpha 191 因子（191 个短周期价量因子） |
+| [eCandleSticks](eCandleSticks-Py/) | `ecandlesticks` | 因子层 | 蜡烛图形态因子（TA-Lib，50+ 种 K 线形态） |
 | [eFactorCraft](eFactorCraft-Py/) | `efactorcraft` | 因子工程层 | 预处理/中性化/IC 分析/合成/筛选/择时 |
-| [eCandleSticks](eCandleSticks-Py/) | `ecandlesticks` | 信号层 | K 线形态识别（TA-Lib，50+ 种形态） |
 | [eBacktestCraft](eBacktestCraft-Py/) | `ebacktestcraft` | 策略层 | 事件驱动回测引擎 + 绩效分析 + 参数扫描 |
 | [eFinCharts](eFinCharts-Py/) | `efincharts` | 可视化层 | K 线图 + 技术指标面板 + CSP 形态标记 |
 | [webapp](webapp/) | — | 应用层 | Streamlit 可视化回测工作台 |
@@ -39,15 +39,14 @@ eQuant-Py 是一套面向 A 股量化研究的 Python 工具集，覆盖从数�
                         │         版本管理 + 通用工具                │
                         └──────────────────┬──────────────────────┘
                                            │
-        ┌──────────────┬──────────┬────────┴─────────┬──────────────┐
-        │              │          │                  │              │
-        ▼              ▼          ▼                  ▼              ▼
+        ┌──────────────┬──────────┬────────┴─────────┬───────────┐
+        │              │          │                  │           │
+        ▼              ▼          ▼                  ▼           ▼
   ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌────────────┐ ┌──────────┐
-  │  信号层    │ │  因子层    │ │  因子工程  │ │  策略层     │ │ 可视化   │
-  │eCandleStks│ │ eTTR      │ │eFactorCraft│ │eBacktestCraft│ │eFinCharts│
-  │           │ │ eClassic  │ │            │ │           │ │          │
-  │           │ │ eAlpha101 │ │            │ │           │ │          │
-  │           │ │ eGTAlpha  │ │            │ │           │ │          │
+  │  因子层    │ │  因子层    │ │  因子工程  │ │  策略层     │ │ 可视化   │
+  │eTTR      │ │ eClassic  │ │eFactorCraft│ │eBacktestCraft│ │eFinCharts│
+  │eAlpha101 │ │ eGTAlpha  │ │            │ │           │ │          │
+  │eCandleStks│ │           │ │            │ │           │ │          │
   └─────┬─────┘ └─────┬─────┘ └─────┬──────┘ └─────┬──────┘ └──────────┘
         │             │             │              │
         └─────────────┴──────┬──────┴──────────────┘
