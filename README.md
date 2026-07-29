@@ -14,12 +14,15 @@ eQuant-Py 是一套面向 A 股量化研究的 Python 工具集，覆盖从数�
 | [edatatools](edatatools/) | `edatatools` | 数据层 | 交易日历、CACS 复权收益、股票池构建 |
 | [eTTR](eTTR-Py/) | `ettr` | 因子层 | 技术指标（趋势/动量/波动率/成交量，55+ 个） |
 | [eClassic](eClassic-Py/) | `eclassic` | 因子层 | 经典因子（Fama-French：动量/价值/规模/波动率等） |
-| [eAlpha101](eAlpha101-Py/) | `ealpha101` | 因子层 | WorldQuant 101 Alpha 因子（完整实现 + 原语） |
+| [eAlpha101](eAlpha101-Py/) | `ealpha101` | 因子层 | WorldQuant Alpha 101 因子（101 个价量因子） |
+| [eGTAlpha](eGTAlpha-Py/) | `egtalpha` | 因子层 | 国泰君安 Alpha 191 因子（191 个短周期价量因子） |
 | [eFactorCraft](eFactorCraft-Py/) | `efactorcraft` | 因子工程层 | 预处理/中性化/IC 分析/合成/筛选/择时 |
 | [eCandleSticks](eCandleSticks-Py/) | `ecandlesticks` | 信号层 | K 线形态识别（TA-Lib，50+ 种形态） |
 | [eBacktestCraft](eBacktestCraft-Py/) | `ebacktestcraft` | 策略层 | 事件驱动回测引擎 + 绩效分析 + 参数扫描 |
 | [eFinCharts](eFinCharts-Py/) | `efincharts` | 可视化层 | K 线图 + 技术指标面板 + CSP 形态标记 |
 | [webapp](webapp/) | — | 应用层 | Streamlit 可视化回测工作台 |
+
+> **Alpha 因子库区别：** `eAlpha101` 实现的是 **WorldQuant Alpha 101** 体系（101 个标准化价量因子），`eGTAlpha` 实现的是**国泰君安 Alpha 191** 体系（191 个短周期价量因子），两者来源和算法体系完全不同，互不替代。
 
 ---
 
@@ -44,6 +47,7 @@ eQuant-Py 是一套面向 A 股量化研究的 Python 工具集，覆盖从数�
   │eCandleStks│ │ eTTR      │ │eFactorCraft│ │eBacktestCraft│ │eFinCharts│
   │           │ │ eClassic  │ │            │ │           │ │          │
   │           │ │ eAlpha101 │ │            │ │           │ │          │
+  │           │ │ eGTAlpha  │ │            │ │           │ │          │
   └─────┬─────┘ └─────┬─────┘ └─────┬──────┘ └─────┬──────┘ └──────────┘
         │             │             │              │
         └─────────────┴──────┬──────┴──────────────┘
@@ -67,6 +71,7 @@ eQuant-Py 是一套面向 A 股量化研究的 Python 工具集，覆盖从数�
 | `eTTR` | 无 | eFactorCraft, eBacktestCraft, eFinCharts, webapp |
 | `eClassic` | 无 | eFactorCraft, eBacktestCraft, webapp |
 | `eAlpha101` | 无 | eFactorCraft, eBacktestCraft, webapp |
+| `eGTAlpha` | 无 | eFactorCraft, eBacktestCraft, webapp |
 | `eFactorCraft` | eTTR, eClassic, eAlpha101 | eBacktestCraft, webapp |
 | `eCandleSticks` | 无 | eFinCharts, webapp |
 | `eBacktestCraft` | eTTR, eClassic, eAlpha101, eFactorCraft | webapp |
@@ -89,12 +94,16 @@ universe = build_universe("2024-01-01", "2024-06-30", univ_type="fixed",
 from efactorcraft import get_data
 df = get_data(codes=["000001", "000002"], start="20240101", end="20241231")
 
-# 3. 因子计算 — eTTR + eClassic
+# 3. 因子计算 — eTTR + eClassic + eAlpha101 + eGTAlpha
 from ettr import rsi, macd
 from eclassic import momentum, volatility
+from ealpha101 import add_alpha_001
+from egtalpha import add_gtja_001
 df = rsi(df, period=14)
 df = macd(df, fast=12, slow=26, signal=9)
 df = momentum(df, n=252)
+df = add_alpha_001(df)   # WorldQuant Alpha 101
+df = add_gtja_001(df)    # 国泰君安 Alpha 191
 
 # 4. 因子工程 — eFactorCraft
 from efactorcraft import winsorize, standardize, ic_analysis, icir_weighted_composite
@@ -136,7 +145,7 @@ pip install -e .
 
 ```bash
 # 只需要因子库
-pip install -e eTTR-Py -e eClassic-Py -e eAlpha101-Py
+pip install -e eTTR-Py -e eClassic-Py -e eAlpha101-Py -e eGTAlpha-Py
 
 # 只需要回测
 pip install -e eBacktestCraft-Py
